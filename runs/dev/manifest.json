@@ -1,0 +1,129 @@
+{
+  "split": "dev",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "product": "codex-cli 0.174.0",
+  "limit_seconds": 720,
+  "disabled": [
+    "shell_tool",
+    "apps",
+    "computer_use",
+    "plugins",
+    "hooks",
+    "view_image",
+    "image_generation",
+    "memories",
+    "multi_agent",
+    "multi_agent_v2"
+  ],
+  "assignments": [
+    "01",
+    "02",
+    "03"
+  ],
+  "runs": [
+    {
+      "case": "01",
+      "run": "082cf3876fe53d7df56cdce0220b7e3e",
+      "prompt_sha256": "044e3b43253150856dfa8def8f932fc9d2746ce0b4cbb50f3916651797587825",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 19.916,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 16803,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 59,
+            "reasoning_output_tokens": 15
+          }
+        },
+        {
+          "seconds": 39.836,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 33803,
+            "cached_input_tokens": 16800,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 121,
+            "reasoning_output_tokens": 34
+          }
+        }
+      ],
+      "credits_spent": 2,
+      "reward": 0.94,
+      "passed": true
+    },
+    {
+      "case": "02",
+      "run": "2afe86b866871bfc887e068fb7595779",
+      "prompt_sha256": "044e3b43253150856dfa8def8f932fc9d2746ce0b4cbb50f3916651797587825",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 8.93,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 16803,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 60,
+            "reasoning_output_tokens": 20
+          }
+        },
+        {
+          "seconds": 6.524,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 33800,
+            "cached_input_tokens": 16800,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 101,
+            "reasoning_output_tokens": 20
+          }
+        }
+      ],
+      "credits_spent": 2,
+      "reward": 0.94,
+      "passed": true
+    },
+    {
+      "case": "03",
+      "run": "a20672aa4b821faf885df2a0a5783fc6",
+      "prompt_sha256": "ebe878155edfcd80c446b20a275fc6dbc5c045959c13944543bea6d622c0154b",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 8.024,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 16699,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 64,
+            "reasoning_output_tokens": 23
+          }
+        }
+      ],
+      "credits_spent": 0,
+      "reward": 1,
+      "passed": true
+    }
+  ]
+}
