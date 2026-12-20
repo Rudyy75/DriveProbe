@@ -30,6 +30,11 @@ def missions(settings, seed):
         ("restart", [(0.55, 0.55, 25), (0, 0, 10), (-0.3, -0.3, rng.randint(25, 40))]),
         ("dock", [(0.4, 0.4, 20), (0.2, 0.2, 20), (0.06, 0.06, rng.randint(20, 40))]),
     ]
+    if settings.get("fresh_profiles"):
+        # Keep the public example unchanged and vary every hidden trajectory.
+        for _, points in hidden:
+            scale = rng.uniform(0.96, 0.995)
+            points[:] = [(l * scale, r * scale, hold) for l, r, hold in points]
     rng.shuffle(hidden)
     # Replay the incident speed within the scored slew limit.
     step = settings["step"]

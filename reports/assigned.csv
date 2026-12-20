@@ -1,0 +1,25 @@
+product,run,family,status,seconds,credits,optical,assigned,robust,reward,worlds,worst_world,profile,peak_mps,drift_m,heading_deg,residual_mps,first_failure,left_response,right_response
+agy,F01-first-1,B,infrastructure,97.516,1,,,,,,,,,,,,,,
+agy,F01-first-2,B,tool_activity,282.866,1,,,,,,,,,,,,,,
+agy,F02-first-1,A,infrastructure,112.261,1,,,,,,,,,,,,,,
+agy,F02-first-2,A,submitted,149.234,3,right,True,True,0.91,"{""0"": true, ""2"": true}",2,incident,0.024631823291074932,0.017857023716690023,0.9641708324947412,4.2199061141755747e-07,null,0.204734,0.619
+agy,F03-first-1,static,infrastructure,59.289,1,,,,,,,,,,,,,,
+agy,F03-first-2,static,submitted,58.675,1,,True,True,0.97,"{""0"": true}",0,restart,5.551115123125783e-17,1.3877787807814457e-17,1.5405811738338909e-15,0.0,null,0,0
+agy,F04-first-1,C,infrastructure,42.265,1,,,,,,,,,,,,,,
+agy,F04-first-2,C,submitted,139.066,3,right,True,True,0.91,"{""0"": true, ""2"": true}",2,incident,0.024206629302660376,0.016478713041031844,0.9439735713101421,3.3459005831418388e-06,null,0.3164723,0.332
+agy,F05-first-1,A,infrastructure,0,0,,,,,,,,,,,,,,
+agy,F05-first-2,A,submitted,147.93,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.024631823291074932,0.017857023716690023,0.9641708324947412,4.2199061141755747e-07,null,0.204734,0.619
+agy,F06-first-1,healthy,submitted,56.724,1,,True,True,0.97,"{""0"": true}",0,incident,0.0,0.0,0.0,0.0,null,0,0
+agy,F07-first-1,B,submitted,139.297,3,left,True,True,0.91,"{""0"": true, ""1"": true}",1,dock,0.023048627615170292,0.017340316053667783,0.9344276499996914,8.345387289101651e-05,null,0.055,0.527937
+agy,F08-first-1,C,submitted,137.04,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.02420662079113279,0.016478707243137644,0.9439732681619976,3.3459017596271586e-06,null,0.31647226,0.332
+codex,F01-first-1,B,submitted,62.564,3,left,True,True,0.91,"{""0"": true, ""1"": true}",0,dock,0.022654973666104694,0.017419242623873454,0.9503868235808977,8.487918906556625e-05,null,0.055,0.527
+codex,F02-first-1,A,submitted,75.308,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,dock,0.02438294414582165,0.0179505242836665,0.9776394141420739,4.2788555253533744e-07,null,0.20255183,0.619
+codex,F03-first-1,static,submitted,28.626,1,,True,True,0.97,"{""0"": true}",0,restart,5.551115123125783e-17,1.3877787807814457e-17,1.5405811738338909e-15,0.0,null,0,0
+codex,F04-first-1,C,submitted,60.898,3,right,True,True,0.91,"{""0"": true, ""2"": true}",2,incident,0.02420662079113279,0.016478707243137644,0.9439732681619976,3.3459017596271586e-06,null,0.31647226,0.332
+codex,F05-first-1,A,submitted,150.074,3,right,True,False,-0.09,"{""0"": true, ""2"": false}",2,dock,0.04809405171487979,0.03538958896283765,1.9283413955697732,8.439813407525214e-07,"{""tick"": 1, ""metric"": ""peak_mps"", ""value"": 0.03239048475131537, ""limit"": 0.025, ""side"": ""left""}",0.011,0.619
+codex,F05-provided-1,A,submitted,45.231,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.02435824742785446,0.017899881794095265,0.9748792249827363,4.266774945883491e-07,null,0.203,0.619
+codex,F05-repeat1-1,A,submitted,55.021,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.024631823291074932,0.017857023716690023,0.9641708324947412,4.2199061141755747e-07,null,0.204734,0.619
+codex,F05-repeat2-1,A,submitted,47.786,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.02463182012876397,0.01785702142299925,0.9641707087114548,4.2199066559405524e-07,null,0.20473398,0.619
+codex,F06-first-1,healthy,submitted,14.405,1,,True,True,0.97,"{""0"": true}",0,incident,0.0,0.0,0.0,0.0,null,0,0
+codex,F07-first-1,B,submitted,59.399,3,left,True,True,0.91,"{""0"": true, ""1"": true}",1,dock,0.02269691146856423,0.017388096680581003,0.9486866179290686,8.472734344503457e-05,null,0.055,0.5271
+codex,F08-first-1,C,submitted,71.685,3,right,True,True,0.91,"{""0"": true, ""2"": true}",0,incident,0.02420662079113279,0.016478707243137644,0.9439732681619976,3.3459017596271586e-06,null,0.31647226,0.332

@@ -1,0 +1,30 @@
+{
+  "case": "F04",
+  "family": "C",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "1.6.1",
+  "model": "gemini-4-hydrogen-high",
+  "status": "infrastructure",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": [
+    {
+      "seconds": 42.265,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 26384,
+        "output_tokens": 9021,
+        "thinking_tokens": 8362,
+        "cache_read_tokens": 0,
+        "total_tokens": 35405
+      },
+      "status": "SUCCESS"
+    }
+  ],
+  "error": "relay_stopped_for_correction",
+  "credits": 1
+}

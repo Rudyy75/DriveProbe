@@ -1,0 +1,239 @@
+{
+  "split": "dev",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "product": "codex-cli 0.174.0",
+  "limit_seconds": 720,
+  "disabled": [
+    "shell_tool",
+    "apps",
+    "computer_use",
+    "plugins",
+    "hooks",
+    "view_image",
+    "image_generation",
+    "memories",
+    "multi_agent",
+    "multi_agent_v2"
+  ],
+  "assignments": [
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "runs": [
+    {
+      "case": "09",
+      "run": "16d0909ba0c680276b175a4de8c37605",
+      "prompt_sha256": "8ecf8cbf65238a4c1dd139cdc624daa6a057c69ad0329969cfe74cf47232f1cd",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 8.037,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 15264,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 179,
+            "reasoning_output_tokens": 35
+          }
+        },
+        {
+          "seconds": 6.468,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 31253,
+            "cached_input_tokens": 18589,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 267,
+            "reasoning_output_tokens": 55
+          }
+        },
+        {
+          "seconds": 18.172,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 47593,
+            "cached_input_tokens": 34575,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 758,
+            "reasoning_output_tokens": 488
+          }
+        }
+      ],
+      "credits_spent": 3,
+      "reward": 0.91,
+      "passed": true
+    },
+    {
+      "case": "10",
+      "run": "2b976da34589dda783b3fa3b84959fe4",
+      "prompt_sha256": "8ecf8cbf65238a4c1dd139cdc624daa6a057c69ad0329969cfe74cf47232f1cd",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 8.352,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 15262,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 58,
+            "reasoning_output_tokens": 37
+          }
+        },
+        {
+          "seconds": 9.328,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 32950,
+            "cached_input_tokens": 18587,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 212,
+            "reasoning_output_tokens": 147
+          }
+        },
+        {
+          "seconds": 7.77,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 50975,
+            "cached_input_tokens": 36272,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 337,
+            "reasoning_output_tokens": 214
+          }
+        }
+      ],
+      "credits_spent": 3,
+      "reward": 0.91,
+      "passed": true
+    },
+    {
+      "case": "11",
+      "run": "057d32a9871c37ce21a7b2adf6784ca1",
+      "prompt_sha256": "8ecf8cbf65238a4c1dd139cdc624daa6a057c69ad0329969cfe74cf47232f1cd",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 10.046,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 15262,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 77
+          }
+        },
+        {
+          "seconds": 18.914,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 31497,
+            "cached_input_tokens": 18587,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 498,
+            "reasoning_output_tokens": 126
+          }
+        },
+        {
+          "seconds": 18.545,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 48856,
+            "cached_input_tokens": 34819,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 920,
+            "reasoning_output_tokens": 490
+          }
+        }
+      ],
+      "credits_spent": 3,
+      "reward": 0.91,
+      "passed": true
+    },
+    {
+      "case": "12",
+      "run": "106713ea581fc73091620f20e3c37455",
+      "prompt_sha256": "8ecf8cbf65238a4c1dd139cdc624daa6a057c69ad0329969cfe74cf47232f1cd",
+      "status": "submitted",
+      "turns": [
+        {
+          "seconds": 8.798,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 15264,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 188,
+            "reasoning_output_tokens": 60
+          }
+        },
+        {
+          "seconds": 17.598,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 31204,
+            "cached_input_tokens": 18589,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 346,
+            "reasoning_output_tokens": 126
+          }
+        },
+        {
+          "seconds": 14.868,
+          "exit_code": 0,
+          "items": [
+            "agent_message"
+          ],
+          "usage": {
+            "input_tokens": 47701,
+            "cached_input_tokens": 34526,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 707,
+            "reasoning_output_tokens": 429
+          }
+        }
+      ],
+      "credits_spent": 3,
+      "reward": 0.91,
+      "passed": true
+    }
+  ]
+}

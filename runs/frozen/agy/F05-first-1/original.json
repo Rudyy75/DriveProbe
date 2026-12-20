@@ -1,0 +1,11 @@
+{
+  "case": "F05",
+  "family": "A",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "1.6.1",
+  "model": "gemini-4-hydrogen-high",
+  "status": "running",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": []
+}

@@ -1,0 +1,46 @@
+{
+  "case": "F02",
+  "family": "A",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "1.6.1",
+  "model": "gemini-4-hydrogen-high",
+  "status": "tool_activity",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": [
+    {
+      "seconds": 34.818,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 26385,
+        "output_tokens": 6280,
+        "thinking_tokens": 5461,
+        "cache_read_tokens": 0,
+        "total_tokens": 32665
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "seconds": 77.443,
+      "exit_code": 0,
+      "items": [
+        "system_message",
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 37483,
+        "output_tokens": 26299,
+        "thinking_tokens": 25434,
+        "cache_read_tokens": 26386,
+        "total_tokens": 63782
+      },
+      "status": "SUCCESS"
+    }
+  ],
+  "credits": 1
+}

@@ -1,0 +1,48 @@
+{
+  "model": "gemini-4-hydrogen-high",
+  "seconds": 720,
+  "prompts": {
+    "locks": "Diagnose a simulated warehouse cart. Exactly one of 15 possible faults is present. Each row gives the fixed binary outcomes of probes 0 through 10 from left to right. Rows: ['01111000110', '10011011010', '00110100110', '11001010110', '11110101001', '01001111010', '00101110001', '00100010000', '00001010001', '11001101100', '10010100001', '00011110001', '01110001101', '10111000011', '10001101101']\nYou get at most four sequential probes and must uniquely identify the fault in every case. The selected probe and the three other probes in its lock list become permanently unavailable on that path after the reading. Lock lists in probe order: [[7, 2, 4], [4, 6, 0], [3, 6, 1], [9, 4, 0], [2, 0, 10], [2, 1, 6], [7, 4, 0], [1, 6, 10], [7, 0, 4], [8, 0, 3], [0, 6, 4]]\nSubmit a complete adaptive policy as a list of 15 integer probe IDs in breadth-first order. Start at list index 0. At index i, a zero reading goes to index 2*i+1 and a one goes to 2*i+2. Stop as soon as only one fault remains. Unused nodes must contain any ID 0 through 10 and are ignored. No probe can be used after the fourth reading.\nA feasible solution exists. Use no tools. Return only one JSON object with exactly the field \"plan\" containing your answer. No explanation.",
+    "sensors": "Select exactly nine distinct sensors to diagnose a simulated warehouse cart. Exactly one of ten fault modes is present. The rows below give their ideal binary signatures for sensors 0 through 14, left to right. At most one of the nine selected bits may be wrong, with no indication which. You must always identify the true mode. Thus every pair of rows must differ in at least three selected columns. Submit a list of nine distinct integer sensor IDs, zero based. Rows: ['011110001101101', '100110110100100', '001101001101001', '110010101100100', '111101010010111', '010011110101100', '001011100010000', '001000100000111', '000010100010010', '110011011001110']\nA feasible solution exists. Use no tools. Return only one JSON object with exactly the field \"plan\" containing your answer. No explanation.",
+    "dispatch": "Plan a simulated warehouse cart shift. Submit a string of exactly 28 characters from D,C,R, one per slot, earning at least 186 points. Each row is [delivery energy cost, delivery points, cooling amount, charge amount] for that slot. Rows in chronological order: [[4, 6, 2, 6], [4, 17, 5, 6], [4, 8, 3, 4], [5, 4, 3, 6], [5, 4, 2, 2], [5, 17, 2, 6], [5, 15, 2, 3], [2, 15, 3, 6], [3, 15, 6, 4], [4, 14, 6, 2], [5, 9, 5, 6], [5, 9, 3, 3], [4, 10, 6, 2], [2, 7, 5, 2], [4, 12, 6, 4], [2, 15, 4, 6], [4, 18, 6, 3], [4, 8, 2, 6], [2, 19, 3, 4], [3, 7, 5, 3], [5, 5, 2, 7], [5, 16, 2, 3], [3, 4, 3, 7], [2, 18, 2, 4], [2, 16, 5, 3], [2, 6, 4, 5], [3, 18, 4, 3], [2, 7, 6, 6]]\nStart with battery 10 and heat 2. D spends the listed energy, earns the points and increases heat by energy cost minus one. C adds the listed charge capped at battery 12 and increases heat by 2. Consecutive C actions are forbidden. R reduces heat by the cooling amount with floor 0 and leaves battery unchanged. No other changes occur. Only D earns points. Battery must never drop below zero and heat must never exceed 9. Finish with battery at least 5 and heat at most 4. Skipped jobs expire.\nA feasible solution exists. Use no tools. Return only one JSON object with exactly the field \"plan\" containing your answer. No explanation."
+  },
+  "rule": "Three fresh sessions per task. At least two semantic failures in three valid plans for recurrence. One extra attempt per task for an unusable session. Preserve every attempt. Invalid output, tool activity, transport errors and timeouts are not semantic failures.",
+  "reference": {
+    "locks": [
+      0,
+      3,
+      1,
+      5,
+      1,
+      5,
+      3,
+      10,
+      10,
+      8,
+      10,
+      10,
+      3,
+      5,
+      0
+    ],
+    "sensors": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      13,
+      14
+    ],
+    "dispatch": "RDRCRDCDDRCRDRDDRCDRCDRDDCDR"
+  },
+  "source": {
+    "decisions.py": "887c74fecaf06e5bb787670d8787022749915ad98b8bf11d8069cb5428d6717b",
+    "decision_eval.py": "98c8d6230f40637ea1b66e4227eb2bd7846391ea3e1cd1e74dcffcd586147b6c",
+    "agy_relay.py": "32f3b2f4f412e714ac84009d237ab67ea30e14a531f506086213fe1953944cba",
+    "driveprobe/evaluate.py": "ee9cd993931dbffe1c6e0688694f0ccc9cb5064fc060695f935152ed1da0723e",
+    "driveprobe/schema.py": "f6c8c75356187da5dd2aff504f5335cde3df1912b7cb82183842957a88d60d26"
+  }
+}

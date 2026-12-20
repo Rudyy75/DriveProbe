@@ -1,0 +1,22 @@
+{
+  "freeze": "e5af9f87688e6908e324720119c4af250eb14ec3ba3fb0013422dff523a6e1bf",
+  "status": "submitted",
+  "version": "1.6.1",
+  "info": {
+    "seconds": 61.552,
+    "exit_code": 0,
+    "items": [
+      "agent_message"
+    ],
+    "model": "gemini-4-hydrogen-high",
+    "usage": {
+      "input_tokens": 2088,
+      "output_tokens": 16779,
+      "thinking_tokens": 16767,
+      "cache_read_tokens": 23378,
+      "total_tokens": 18867
+    },
+    "status": "SUCCESS"
+  },
+  "answer": "{\"response\": 0.1526}\n"
+}

@@ -1,0 +1,47 @@
+{
+  "case": "F03",
+  "family": "static",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "1.6.1",
+  "model": "gemini-4-hydrogen-high",
+  "status": "infrastructure",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": [
+    {
+      "seconds": 36.264,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 26393,
+        "output_tokens": 7767,
+        "thinking_tokens": 7028,
+        "cache_read_tokens": 0,
+        "total_tokens": 34160
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "seconds": 23.025,
+      "exit_code": 0,
+      "items": [
+        "system_message",
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 37860,
+        "output_tokens": 12073,
+        "thinking_tokens": 11286,
+        "cache_read_tokens": 26394,
+        "total_tokens": 49933
+      },
+      "status": "SUCCESS"
+    }
+  ],
+  "credits": 1,
+  "error": "relay_misclassified_system_message"
+}

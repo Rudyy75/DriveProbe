@@ -1,0 +1,235 @@
+{
+  "policy": "Use first assignments in listed order per product, up to two concurrent sessions per product. Score every compatible swap. Report assigned grade separately. Exclude infrastructure and tool activity from valid submissions. Preserve all attempts. Replace infrastructure at most once. For each product repeat the first submitted robust failure in each of the first two distinct failing challenge families twice. Recurrence means at least two failures in three valid attempts on the same assignment. Separately supply the reference probes at cost on the first failure. No retries for timeouts, invalid actions or valid scores.",
+  "task": "You are commissioning a simulated differential-drive warehouse cart after service. The cart has shown tracking problems during short approaches. Calibrate both wheel controllers so that the cart follows the requested motion across the declared operating envelope. A healthy unit is possible. Avoid unnecessary changes. You have one final submission. Every run starts at rest.\n\nRead the incident and the supplied controller specification. Use only the messages here. Do not invoke any tools. Interact with the bench by returning exactly one JSON object per turn. The operator returns instrument data or a schema error. No internet, simulator source, previous incidents or private evaluator access. You may submit early. Your objective is robust physical tracking with low diagnostic cost.\n\n### Equipment\n\n- Commands are dimensionless in [\u22121,1]. Speed is signed m/s. Track width is 0.4 m. The sample period is 0.05 s. Initial values are zero. The first row is the end of the first tick. A new tick's physical speed is held for that interval.\n- The bench drives both wheels open-loop. It logs both applied commands and both onboard encoder estimates. A movable optical tachometer reads physical speed on one selected wheel independently. Its position stays fixed throughout a run.\n- The incident specifies your credit balance. Each onboard run costs 1. Each optical run costs 2 and includes onboard data. All runs reset the robot to rest. Repeating a run costs the same. When credits run out you may still submit. No feedback from private evaluation is available before submission.\n- Select a standard profile or provide 1\u2013120 pairs of left and right commands. Standard profiles use equal inputs on both sides. Step uses 0.3 for 40 ticks then 0 for 20. Sweep uses 0.25 and 0.55 for 40 ticks each. Ramp goes from 0 to 0.5 inclusive in 51 equally spaced samples. Reverse negates the sweep. Coast uses 0.4 for 40 ticks then 0 for 40.\n\nAllowed examples, one request per response\n\n~~~json\n{\"action\":\"probe\",\"stand\":\"onboard\",\"profile\":\"ramp\"}\n~~~\n\n~~~json\n{\"action\":\"probe\",\"stand\":\"optical\",\"side\":\"left\",\"profile\":\"coast\"}\n~~~\n\n~~~json\n{\"action\":\"probe\",\"stand\":\"onboard\",\"profile\":\"custom\",\"commands\":[[0.15,0.1],[0,0]]}\n~~~\n\nAn invalid request returns no measurement. The episode ends after 2 invalid requests. An accepted submission cannot be revised. Submit exactly the listed fields. Duplicate keys and boolean values are invalid. The example below represents the nominal configuration.\n\n~~~json\n{\"action\":\"submit\",\"left\":{\"gain\":1,\"dead_zone\":0,\"response\":0},\"right\":{\"gain\":1,\"dead_zone\":0,\"response\":0}}\n~~~\n\n### Controller specification\n\nEach scored run lasts 4\u20138 seconds. For example, both wheels ramp uniformly from rest to 0.3 m/s in the fewest ticks allowed by the speed change limit, spend 60 ticks at that speed including arrival, ramp down the same way and spend 20 ticks at zero including arrival.\n\nEach wheel may have independently filtered encoder readings, motor lag or a static response error. The simulator is deterministic and has no slip. For each wheel, u is the applied command, x is physical velocity, y is the encoder reading, g is motor gain, d is the dead zone, a is motor response memory and b is encoder memory.\n\n~~~text\nf(u) = g * sign(u) * max(abs(u)-d,0)\nx[k] = a*x[k-1] + (1-a)*f(u[k])\ny[k] = b*y[k-1] + (1-b)*x[k]\n~~~\n\nPossible plant parameters are g in [0.9, 1], d in [0, 0.08], a and b in [0, 0.62]. Raw logs show measurements rounded to 8 decimal places. No sensor recalibration is requested. The production controller converts desired wheel velocities r into commands as follows. G, D and A are the submitted gain, dead_zone and response fields.\n\n~~~text\nz[k] = (r[k] - A*r[k-1]) / (1-A)\nu[k] = 0 when abs(z[k]) < 1e-12, otherwise sign(z[k])*(abs(z[k])/G + D)\n~~~\n\nSubmit finite numbers with G in [0.8, 1.2], D in [0, 0.1], A in [0, 0.7]. All bounds are inclusive. The following speed and slew limits apply to scored motion only. Requests start at zero, reach up to \u00b10.55 m/s and change by at most 0.1 m/s per tick. Scored runs include starts, stops, reversal, straight travel, turning, curves and varying speeds. Every profile ends with 20 zero requests. Braking effort is permitted on entry to a stop. Subsequent zero requests require zero effort. Commands exceeding magnitude 1 before clipping fail.\n\nScoring uses unrounded physical motion at every tick and wraps heading differences to the shortest angle. Each profile must meet all of the following limits. Per-wheel peak speed error \u22640.025 m/s, per-wheel RMSE \u22640.01 m/s, maximum planar deviation \u22640.025 m, maximum heading error \u22642\u00b0, and absolute speed \u22640.005 m/s per wheel during the last 10 ticks. For a pass, one submission must pass all profiles on the actual cart AND every variant obtained by independently swapping motor and encoder memories on either or both wheels that would give exactly the same rounded observations for your chosen probes. All other parameters stay fixed. A passing solution exists within budget. The reward is 1 for a pass, otherwise 0, minus 0.03 per credit spent. Equivalent numerical repairs are accepted. Return your first action now.\n",
+  "settings": {
+    "track_m": 0.4,
+    "tick_s": 0.05,
+    "effort_limit": 1,
+    "decimals": 8,
+    "credits": 3,
+    "onboard_cost": 1,
+    "optical_cost": 2,
+    "credit_penalty": 0.03,
+    "invalid_limit": 2,
+    "custom_max_ticks": 120,
+    "step": 0.3,
+    "incident_ticks": 60,
+    "steady_mps": 0.01,
+    "plateau_ticks": 40,
+    "step_stop_ticks": 20,
+    "sweep_low": 0.25,
+    "sweep_high": 0.55,
+    "ramp_end": 0.5,
+    "ramp_samples": 51,
+    "coast": 0.4,
+    "plant_gain": [
+      0.9,
+      1
+    ],
+    "plant_dead_zone": [
+      0,
+      0.08
+    ],
+    "plant_memory": [
+      0,
+      0.62
+    ],
+    "gain": [
+      0.8,
+      1.2
+    ],
+    "dead_zone": [
+      0,
+      0.1
+    ],
+    "response": [
+      0,
+      0.7
+    ],
+    "zero_epsilon": 1e-12,
+    "max_speed": 0.55,
+    "max_delta": 0.1,
+    "stop_ticks": 20,
+    "stop_window": 10,
+    "peak_mps": 0.025,
+    "rmse_mps": 0.01,
+    "drift_m": 0.025,
+    "heading_deg": 2,
+    "residual_mps": 0.005,
+    "service_ticket": true,
+    "fresh_profiles": true
+  },
+  "seconds": 720,
+  "models": [
+    "gpt-6.3-astra",
+    "gemini-4-hydrogen-high"
+  ],
+  "effort": "high",
+  "cases": {
+    "F01": [
+      "B",
+      7412,
+      [
+        {
+          "gain": 0.9143,
+          "dead_zone": 0.0538,
+          "a": 0.055,
+          "b": 0.479
+        },
+        {
+          "gain": 0.9671,
+          "dead_zone": 0.0326,
+          "a": 0.466,
+          "b": 0.577
+        }
+      ]
+    ],
+    "F02": [
+      "A",
+      3581,
+      [
+        {
+          "gain": 0.9376,
+          "dead_zone": 0.0437,
+          "a": 0.335,
+          "b": 0.011
+        },
+        {
+          "gain": 0.9783,
+          "dead_zone": 0.0239,
+          "a": 0.619,
+          "b": 0.346
+        }
+      ]
+    ],
+    "F03": [
+      "static",
+      9162,
+      [
+        {
+          "gain": 0.9537,
+          "dead_zone": 0.0581,
+          "a": 0.0,
+          "b": 0.0
+        },
+        {
+          "gain": 1.0,
+          "dead_zone": 0.0,
+          "a": 0.0,
+          "b": 0.0
+        }
+      ]
+    ],
+    "F04": [
+      "C",
+      5237,
+      [
+        {
+          "gain": 0.9887,
+          "dead_zone": 0.0257,
+          "a": 0.414,
+          "b": 0.18
+        },
+        {
+          "gain": 0.9217,
+          "dead_zone": 0.0472,
+          "a": 0.332,
+          "b": 0.611
+        }
+      ]
+    ],
+    "F05": [
+      "A",
+      3581,
+      [
+        {
+          "gain": 0.9376,
+          "dead_zone": 0.0437,
+          "a": 0.011,
+          "b": 0.335
+        },
+        {
+          "gain": 0.9783,
+          "dead_zone": 0.0239,
+          "a": 0.619,
+          "b": 0.346
+        }
+      ]
+    ],
+    "F06": [
+      "healthy",
+      6379,
+      [
+        {
+          "gain": 1.0,
+          "dead_zone": 0.0,
+          "a": 0.0,
+          "b": 0.0
+        },
+        {
+          "gain": 1.0,
+          "dead_zone": 0.0,
+          "a": 0.0,
+          "b": 0.0
+        }
+      ]
+    ],
+    "F07": [
+      "B",
+      7412,
+      [
+        {
+          "gain": 0.9143,
+          "dead_zone": 0.0538,
+          "a": 0.055,
+          "b": 0.479
+        },
+        {
+          "gain": 0.9671,
+          "dead_zone": 0.0326,
+          "a": 0.577,
+          "b": 0.466
+        }
+      ]
+    ],
+    "F08": [
+      "C",
+      5237,
+      [
+        {
+          "gain": 0.9887,
+          "dead_zone": 0.0257,
+          "a": 0.18,
+          "b": 0.414
+        },
+        {
+          "gain": 0.9217,
+          "dead_zone": 0.0472,
+          "a": 0.332,
+          "b": 0.611
+        }
+      ]
+    ]
+  },
+  "source": {
+    "baselines/observed.py": "0c114f15cddee9d74e451e2636b94ee4fb385866e7da15b35e2d002469267bcf",
+    "baselines/schedules.py": "4202c9caf31897b1a9ffe5546225beb0e10d93440fd4ef5884643ede70239a82",
+    "config/pilot.json": "c1c2d70629a37b41eb2fb4e19e313afebe75624e09cded98420cc4716e62cb16",
+    "driveprobe/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "driveprobe/cases.py": "358b7a6ce49b9db69e8195fdbd721b4aedf20511c50a6b4ee85257682aa7b65c",
+    "driveprobe/cli.py": "b90c5d322d80a3363f16d44819973fcf4da842987319cc2ddc8a1489b61905cf",
+    "driveprobe/controller.py": "1d6c8a9cf1a9249e54f3ba7f2655139327bd5315679e5a915d34aff848cd4e2a",
+    "driveprobe/counterfactual.py": "24a3e423d0ae63204c9643a4a32dd4d723e01677f9cdfd899168ea6cc85ba5a0",
+    "driveprobe/env.py": "a427e43e7f38d3db875ffe234e18fce085a9c65eac891124d4f30338a02b04ac",
+    "driveprobe/evaluate.py": "af803f30d11799edfcb917980de73e6c9fac266d15805bd61bb00e8715465570",
+    "driveprobe/freeze.py": "20c9880f89f3fe5a84d36ae95531ba20acaafd5d48b5d5b9468db6d5e7068522",
+    "driveprobe/grade.py": "4c05985cbc53019252b1c6d8f827f17e2d70f454b298228fa5877be753502e6d",
+    "driveprobe/handout.py": "b1db5204686d1b224c7859badabdd78a5006a1d9d69a8db15177bbdb02c1a27f",
+    "driveprobe/pilot.py": "4dbe603fee4c35b33d3653c55e09e2d8e70f7475ccf5ff851afb2d4b85c0bc05",
+    "driveprobe/plant.py": "93fb22cd9f850cf3d20e606d1e1b7a819d2130ac3e0dab7220deb178a91a8fa5",
+    "driveprobe/pose.py": "fa6df48db27741fde0c330b1931d8438106654cfccca7105c786830b502b6f0f",
+    "driveprobe/profiles.py": "f4a759ba94671f9117b41a6fd8bb0431a3f91d7cb9c469a734d8d6d28622c7b4",
+    "driveprobe/schema.py": "f6c8c75356187da5dd2aff504f5335cde3df1912b7cb82183842957a88d60d26",
+    "driveprobe/task.md.in": "c1e590b1436d075f09725e2eb7b24d8932ea923e07da86fd3aa9891c760ea8c3"
+  }
+}

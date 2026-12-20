@@ -34,6 +34,9 @@ class Episode:
         self.done = False
         self.result = None
         self.requests = {}
+        if self.cfg.get("service_ticket"):
+            return dict(complaint="Tracking problems during short approaches after service.",
+                        credits_left=self.credits)
         incident = recording(self.wheels, commands({"profile": "step"}, self.cfg), self.cfg)
         return dict(incident, credits_left=self.credits)
 

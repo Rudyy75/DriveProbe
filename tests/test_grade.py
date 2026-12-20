@@ -1,17 +1,13 @@
 import json
 import unittest
 
+from baselines.schedules import oracle
 from driveprobe.cases import B_TWINS, HEALTHY
 from driveprobe.grade import grade, grade_profile
 from driveprobe.handout import ROOT
 from driveprobe.profiles import missions
 
 CONFIG = json.loads((ROOT / "config/pilot.json").read_text(encoding="utf-8"))
-
-
-def oracle(wheels):
-    return {side: dict(gain=w.gain, dead_zone=w.dead_zone, response=w.a)
-            for side, w in zip(("left", "right"), wheels)}
 
 
 class GradeTests(unittest.TestCase):

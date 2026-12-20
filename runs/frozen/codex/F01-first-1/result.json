@@ -1,0 +1,62 @@
+{
+  "case": "F01",
+  "family": "B",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "codex-cli 0.174.0",
+  "model": "gpt-6.3-astra",
+  "status": "submitted",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": [
+    {
+      "seconds": 8.601,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15321,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 133,
+        "reasoning_output_tokens": 73
+      }
+    },
+    {
+      "seconds": 22.799,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 31026,
+        "cached_input_tokens": 15318,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 320,
+        "reasoning_output_tokens": 208
+      }
+    },
+    {
+      "seconds": 31.164,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 47136,
+        "cached_input_tokens": 31020,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1039,
+        "reasoning_output_tokens": 870
+      }
+    }
+  ],
+  "assigned": true,
+  "robust": true,
+  "reward": 0.91,
+  "worlds": {
+    "0": true,
+    "1": true
+  },
+  "credits": 3
+}

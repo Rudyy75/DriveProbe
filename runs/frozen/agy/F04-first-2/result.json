@@ -1,0 +1,70 @@
+{
+  "case": "F04",
+  "family": "C",
+  "phase": "first",
+  "freeze": "9174c75c5225fb388fbb54bc49943c923859b03ce07cdbccde1af0f79d617966",
+  "version": "1.6.1",
+  "model": "gemini-4-hydrogen-high",
+  "status": "submitted",
+  "prompt_sha256": "cc258975b02b6958532b13db6f737a2e13868b618f21f5496a58db8912131264",
+  "turns": [
+    {
+      "seconds": 35.907,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 2051,
+        "output_tokens": 7737,
+        "thinking_tokens": 6878,
+        "cache_read_tokens": 24335,
+        "total_tokens": 9788
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "seconds": 57.297,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 13976,
+        "output_tokens": 23311,
+        "thinking_tokens": 22422,
+        "cache_read_tokens": 50722,
+        "total_tokens": 37287
+      },
+      "status": "SUCCESS",
+      "system_message": true
+    },
+    {
+      "seconds": 45.862,
+      "exit_code": 0,
+      "items": [
+        "agent_message"
+      ],
+      "model": "gemini-4-hydrogen-high",
+      "usage": {
+        "input_tokens": 32705,
+        "output_tokens": 33887,
+        "thinking_tokens": 32927,
+        "cache_read_tokens": 89035,
+        "total_tokens": 66592
+      },
+      "status": "SUCCESS",
+      "system_message": true
+    }
+  ],
+  "assigned": true,
+  "robust": true,
+  "reward": 0.91,
+  "worlds": {
+    "0": true,
+    "2": true
+  },
+  "credits": 3
+}
